@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppBox · 我做的小程序都放在这里</title>
+  <meta name="description" content="AppBox — 一个属于你自己的程序盒子。打开就能用，每个程序都附带使用方法。">
+  <meta name="author" content="安得半日闲">
+  <meta name="theme-color" content="#f5f6fa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b7cfa'/%3E%3Crect x='8' y='8' width='7' height='7' rx='2' fill='white'/%3E%3Crect x='17' y='8' width='7' height='7' rx='2' fill='white'/%3E%3Crect x='8' y='17' width='7' height='7' rx='2' fill='white'/%3E%3Crect x='17' y='17' width='7' height='7' rx='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" id="brandMark">▦</span>
+        <span class="brand-name" id="brandName">AppBox</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#/" data-nav="store" class="is-active">商店</a>
+        <a href="#/guide" data-nav="guide">使用指南</a>
+      </nav>
+      <div class="header-tools">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索程序或关键词…" autocomplete="off" aria-label="搜索程序">
+        </label>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深色模式">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 商店首页 ============ -->
+    <section id="view-store" class="view">
+      <div class="wrap">
+        <section class="hero">
+          <p class="hero-kicker">PERSONAL APP STORE</p>
+          <h1>我做的小程序<br><span class="grad">都放在这里</span></h1>
+          <p class="hero-sub" id="heroSub">零广告 · 免注册 · 手机 / iPad 点开即用</p>
+          <div class="hero-stats">
+            <div class="stat"><strong id="statApps">0</strong><span>个程序</span></div>
+            <div class="stat"><strong id="statCats">0</strong><span>个分类</span></div>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <div class="chips" id="categoryChips" role="group" aria-label="按分类筛选"></div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+
+        <div class="grid" id="appGrid"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <p>没有找到匹配的程序</p>
+          <button class="btn ghost" id="clearSearch" type="button">清空搜索</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 程序详情（由 JS 渲染） ============ -->
+    <section id="view-app" class="view" hidden></section>
+
+    <!-- ============ 使用指南 ============ -->
+    <section id="view-guide" class="view" hidden>
+      <div class="wrap guide">
+        <header class="guide-hero">
+          <p class="hero-kicker">HOW TO USE</p>
+          <h1>使用指南</h1>
+          <p class="guide-lead">AppBox 是一个纯静态的程序盒子，挂在 GitHub Pages 上。下面是完整用法。</p>
+          <div class="toc">
+            <button class="chip" type="button" data-scroll="sec-use">怎么用这个站</button>
+            <button class="chip" type="button" data-scroll="sec-add">添加新程序</button>
+            <button class="chip" type="button" data-scroll="sec-faq">常见问题</button>
+          </div>
+        </header>
+
+        <section class="guide-sec" id="sec-use">
+          <h2><span class="step-num">1</span>怎么用这个站</h2>
+          <ul class="plain">
+            <li><strong>浏览：</strong>首页的卡片就是所有程序，点进去能看到介绍和具体的使用方法。</li>
+            <li><strong>查找：</strong>右上角可以搜名字、标签和介绍；顶部的分类可以只看某一类。</li>
+            <li><strong>打开：</strong>网页程序会在站内窗口直接运行，也可以单独开一页；外部程序会新窗口打开。应用升级后重新打开就是新版，如果看到旧页面，点窗口右上角「刷新」。</li>
+            <li><strong>分享：</strong>每个程序都有独立链接，点「复制链接」发给别人，对方打开就直接到那个程序。</li>
+          </ul>
+          <div class="callout">手机上也能用，页面会自动适配窄屏。收藏后随时打开。</div>
+        </section>
+
+        <section class="guide-sec" id="sec-add">
+          <h2><span class="step-num">2</span>添加新程序</h2>
+          <p>AppBox 没有网页上传入口，添加程序是改一个文件再推送，这样站点的权限最小。</p>
+
+          <div class="guide-step">
+            <h3>第一步：打开 data/apps.json</h3>
+            <p>这是全部程序的列表，数组顺序就是首页卡片的显示顺序。</p>
+          </div>
+
+          <div class="guide-step">
+            <h3>第二步：复制一条配置改掉内容</h3>
+            <p>常用字段：</p>
+            <pre class="tree">id       唯一标识，小写字母/数字/短横线，决定链接 #/app/xxx
+name     程序名
+tagline  卡片上的一句话
+icon     图标路径，如 assets/icons/xxx.svg
+accent   主题色，如 #4f46e5
+category 分类，顶部筛选自动生成
+tags     搜索关键词
+kind     web（站内打开）/ link（外部网址）/ download（下载文件）
+url      程序地址
+free     true 时显示「全免费」徽章
+featured true 时显示「推荐」徽章</pre>
+          </div>
+
+          <div class="guide-step">
+            <h3>第三步：推送</h3>
+            <p>保存后提交并推送，GitHub Pages 大约 1 分钟重新发布。本地预览可以运行 <code>start.bat</code>，访问 http://localhost:8080 。</p>
+          </div>
+
+          <div class="callout">外部网址如果要站内打开，对方站点必须允许被嵌入（不能有 <code>X-Frame-Options: DENY</code>）。不允许的，用 <code>kind: "link"</code> 走新窗口。</div>
+        </section>
+
+        <section class="guide-sec" id="sec-faq">
+          <h2><span class="step-num">3</span>常见问题</h2>
+          <dl class="faq">
+            <dt>为什么没有上传按钮了？</dt>
+            <dd>上传需要浏览器里保存 GitHub 写入令牌，权限太大。现在改成维护 <code>data/apps.json</code> 再推送，站点本身不持有任何写入权限。</dd>
+            <dt>嵌入的应用升级后，AppBox 会自动更新吗？</dt>
+            <dd>应用本身是直接加载原网址，升级发布后打开就是新版；AppBox 还会读取各站点的 VERSION 文件，自动更新详情页显示的版本号。浏览器或 Service Worker 可能缓存旧资源，必要时点站内窗口的「刷新」。</dd>
+            <dt>第一次打开为什么慢？</dt>
+            <dd>第一次要下载页面、脚本和音频，站内窗口会显示「正在加载…」。之后浏览器和应用自己的缓存会保留资源；支持离线的应用断网也能用。</dd>
+            <dt>怎么备份？</dt>
+            <dd>所有内容都在仓库里：<code>data/apps.json</code>、<code>assets/</code>。备份就是 <code>git clone</code> 或复制整个项目。</dd>
+          </dl>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <section class="save-hint" aria-label="收藏 AppBox">
+    <div class="wrap save-inner">
+      <div class="save-copy">
+        <h2>把 AppBox 放到桌面，下次不迷路</h2>
+        <p>零广告 · 免注册，收藏后随时打开。</p>
+      </div>
+      <div class="save-ways">
+        <div class="save-way" data-platform="ios">
+          <strong>iPhone / iPad</strong>
+          <span>Safari 分享 → 添加到主屏幕</span>
+        </div>
+        <div class="save-way" data-platform="android">
+          <strong>Android</strong>
+          <span>Chrome 菜单 → 安装应用 / 添加到主屏幕</span>
+        </div>
+        <div class="save-way" data-platform="desktop">
+          <strong>电脑</strong>
+          <span>Ctrl + D 收藏，或把地址拖到桌面</span>
+        </div>
+      </div>
+      <button class="btn ghost" id="copySiteBtn" type="button">复制网址</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span id="footerText">个人程序盒子 · 持续更新中</span>
+      <span class="footer-author">作者：<strong id="footerAuthor">安得半日闲</strong></span>
+      <span>© <span id="footerYear">2026</span> AppBox</span>
+    </div>
+    <div class="wrap disclaimer">
+      <p><strong>免责声明</strong>：本站为个人学习作品展示，所有程序免费提供，仅供学习交流，不作商业用途。程序中的教材、词表、图片、音频等版权归原出版社或权利人所有；如有侵权，请通过 <a href="https://github.com/feifeigongzhu123/AppBox/issues" target="_blank" rel="noopener">GitHub Issues</a> 联系删除。站内嵌入的第三方页面由其各自站点负责，本站不对其内容、可用性或使用后果承担责任。使用本站内容即表示你理解并同意以上说明。</p>
+    </div>
+  </footer>
+
+  <!-- ============ 站内浏览器窗口 ============ -->
+  <div class="embed-layer" id="embedLayer" hidden>
+    <div class="embed-shell">
+      <div class="embed-bar">
+        <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="embed-title" id="embedTitle">程序</span>
+        <div class="embed-actions">
+          <button class="btn ghost sm" id="embedReload" type="button">⟳ 刷新</button>
+          <button class="btn ghost sm" id="embedNewWindow" type="button">↗ 新窗口</button>
+          <button class="btn primary sm" id="embedClose" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="embed-frame-wrap">
+        <iframe class="embed-frame" id="embedFrame" src="about:blank" title="程序窗口" allow="autoplay; microphone; fullscreen; clipboard-write; encrypted-media" allowfullscreen></iframe>
+        <div class="embed-loading" id="embedLoading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="embed-loading-title">正在加载…</p>
+          <p class="embed-loading-sub">仅首次打开较慢，之后会自动缓存；支持离线的应用断网也能用。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
