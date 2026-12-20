@@ -154,6 +154,56 @@
     "download": false
   },
   {
+    "id": "english-vocab",
+    "name": "高考英语词汇",
+    "tagline": "外研版 2019 七册 + 2012–2026 真题扩展词 · 2.2.0",
+    "icon": "🔤",
+    "accent": "#1f7a9c",
+    "category": "初高中通用",
+    "tags": [
+      "英语",
+      "高考",
+      "词汇",
+      "背单词",
+      "音频",
+      "真题"
+    ],
+    "kind": "web",
+    "url": "https://feifeigongzhu123.github.io/vocab-notes-3f7b1c/senior/",
+    "versionUrl": "https://feifeigongzhu123.github.io/vocab-notes-3f7b1c/senior/VERSION",
+    "embed": true,
+    "featured": false,
+    "free": true,
+    "version": "2.2.0",
+    "updated": "2026-12-20",
+    "size": 0,
+    "download": false,
+    "description": "外研版 2019 高中英语七册词汇，加上 2012–2026 高考真题扩展词。支持单词朗读、例句、词库连播、不熟/已学会标记与每日打卡；语音含 Aria 和中文两个声部，按需加载，不用注册，没有广告。",
+    "usage": [
+      {
+        "title": "选词库",
+        "text": "首页选册或选真题扩展词，进入单词列表。"
+      },
+      {
+        "title": "学单词",
+        "text": "看单词、音标、释义和例句，点喇叭听朗读；可标记「不熟 / 已学会」。"
+      },
+      {
+        "title": "连播与打卡",
+        "text": "开启词库连播自动过词，完成当天打卡。"
+      },
+      {
+        "title": "复习",
+        "text": "只练不熟的词，或按每日打卡记录复习。"
+      }
+    ],
+    "tips": [
+      "链接不公开列出，请勿转发到公开群。",
+      "首次播放音频需要联网，听过的会缓存到本机。",
+      "学习进度保存在当前浏览器，换浏览器或清站点数据会重置。"
+    ]
+  },
+  {
     "id": "heibai-music",
     "name": "黑白音乐",
     "tagline": "极简黑白本地音乐播放器：导入手机曲库，歌词、语音、3D 音效",
